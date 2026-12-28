@@ -1,10 +1,19 @@
 class Solution {
 public:
     vector<int> sortedSquares(vector<int>& nums) {
-        for(int i=0;i<nums.size();i++){
-            nums[i]=nums[i]*nums[i];
+        int j=nums.size()-1,i=0;
+        vector<int>v;
+        while(i<j){
+            if(nums[i]*nums[i]<=nums[j]*nums[j]){
+                v.insert(v.begin(),nums[j]*nums[j]);
+                j--;
+            }
+            else if(nums[i]*nums[i]>nums[j]*nums[j]){
+                v.insert(v.begin(),nums[i]*nums[i]);
+                i++;
+            }
         }
-        sort(nums.begin(),nums.end());
-        return nums;
+        if(i==j)v.insert(v.begin(),nums[i]*nums[i]);
+        return v;
     }
 };
